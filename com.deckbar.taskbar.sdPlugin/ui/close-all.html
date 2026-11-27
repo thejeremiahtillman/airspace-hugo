@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Close All Apps</title>
+		<link rel="stylesheet" href="pi.css" />
+		<script src="pi.js"></script>
+	</head>
+	<body>
+		<div class="row">
+			<label>Safety</label>
+			<label class="check"><input type="checkbox" data-setting="confirm" checked /> Ask for a second press</label>
+		</div>
+		<div class="row">
+			<label for="keep">Keep open</label>
+			<input id="keep" type="text" data-setting="keep" value="StreamDeck.exe" placeholder="StreamDeck.exe, Spotify.exe" />
+		</div>
+		<p class="hint">
+			Program file names, separated by commas. Apps are asked to close, so anything with unsaved work still shows its
+			save prompt.
+		</p>
+	</body>
+</html>

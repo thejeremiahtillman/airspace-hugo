@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Deckbar",
+	"Version": "1.0.0.0",
+	"Author": "Deckbar",
+	"Description": "Turns your Stream Deck keys into a Windows taskbar. Every open app gets its own key with its real icon. Press to jump to it, hold to close it.",
+	"Category": "Deckbar",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"UUID": "com.deckbar.taskbar",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "disabled"
+	},
+	"Actions": [
+		{
+			"Name": "Taskbar App",
+			"UUID": "com.deckbar.taskbar.app",
+			"Icon": "imgs/actions/app-icon",
+			"Tooltip": "Shows one open app. Put it on several keys and they fill up in order, like a taskbar.",
+			"PropertyInspectorPath": "ui/app.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/app-key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9
+				}
+			]
+		},
+		{
+			"Name": "Close All Apps",
+			"UUID": "com.deckbar.taskbar.close-all",
+			"Icon": "imgs/actions/close-icon",
+			"Tooltip": "Closes every open app window. Asks for a second press first.",
+			"PropertyInspectorPath": "ui/close-all.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/close-key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9
+				}
+			]
+		},
+		{
+			"Name": "Taskbar Page",
+			"UUID": "com.deckbar.taskbar.page",
+			"Icon": "imgs/actions/page-icon",
+			"Tooltip": "Flips to the next or previous page when you have more apps than keys.",
+			"PropertyInspectorPath": "ui/page.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/page-key",
+					"TitleAlignment": "bottom",
+					"FontSize": 9
+				}
+			]
+		}
+	]
+}

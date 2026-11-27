@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Compile the Windows helper the same way the plugin does
+        shell: pwsh
+        run: |
+          $dir = "com.deckbar.taskbar.sdPlugin\helper"
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /target:exe "/out:$dir\DeckbarHelper.exe" /r:System.Drawing.dll /r:System.Xml.dll "$dir\DeckbarHelper.cs"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Smoke test the helper against real windows
+        shell: pwsh
+        run: |
+          Start-Process notepad
+          Start-Sleep -Seconds 5
+          $lines = & "com.deckbar.taskbar.sdPlugin\helper\DeckbarHelper.exe" --once
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $apps = ($lines | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object type -eq "apps").apps
+          $images = @($lines | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object type -eq "image")
+          $apps | Format-Table name, exe, count, active
+          "$($images.Count) key images rendered"
+          if ($null -eq ($lines | Where-Object { $_ -like '{"type":"apps"*' })) { throw "The helper did not report apps." }
+          if (@($apps).Count -gt 0 -and $images.Count -eq 0) { throw "Apps were found but no images were rendered." }
+          Remove-Item "com.deckbar.taskbar.sdPlugin\helper\DeckbarHelper.exe"
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run pack
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deckbar
+          path: release/*.streamDeckPlugin

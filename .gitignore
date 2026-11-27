@@ -1,10 +1,6 @@
-Thumbs.db
+node_modules/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+*.sdPlugin/helper/*.exe
+*.sdPlugin/helper/*.hash
 .DS_Store
-.dist
-.tmp
-.sass-cache
-npm-debug.log
-node_modules
-builds
-package-lock.json
-public

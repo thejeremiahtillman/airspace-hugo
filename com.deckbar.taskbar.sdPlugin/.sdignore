@@ -1,0 +1,4 @@
+logs/
+helper/*.exe
+helper/*.hash
+imgs/plugin/marketplace.svg

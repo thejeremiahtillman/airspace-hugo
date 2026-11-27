@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Taskbar App</title>
+		<link rel="stylesheet" href="pi.css" />
+		<script src="pi.js"></script>
+	</head>
+	<body>
+		<div class="row">
+			<label for="label">Label</label>
+			<select id="label" data-setting="label">
+				<option value="name">App name</option>
+				<option value="title">Window title</option>
+				<option value="none">No label</option>
+			</select>
+		</div>
+		<div class="row">
+			<label for="whenFocused">If already open</label>
+			<select id="whenFocused" data-setting="whenFocused">
+				<option value="minimize">Minimize it</option>
+				<option value="cycle">Do nothing</option>
+			</select>
+		</div>
+		<div class="row">
+			<label>Hold</label>
+			<label class="check"><input type="checkbox" data-setting="holdToClose" checked /> Hold the key to close the app</label>
+		</div>
+		<p class="hint">
+			Put this action on as many keys as you like. Open apps fill them left to right, top to bottom. Apps with several
+			windows show a count, and pressing again steps through them.
+		</p>
+	</body>
+</html>
