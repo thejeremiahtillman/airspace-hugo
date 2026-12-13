@@ -1,0 +1,16 @@
+{
+  "name": "leadline",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "start": "node apps/agent/dist/index.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
+  }
+}

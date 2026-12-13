@@ -1,0 +1,97 @@
+/*
+ * Leadline tokens. The look comes from hydrographic charts: cool paper, ink-blue type,
+ * magenta kept for the one thing that matters, square corners, hairlines only in ledgers.
+ * Contrast ratios are computed by scripts/contrast.mjs and listed in the README.
+ */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sometype Mono';
+  src: url('/fonts/sometype-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #e6edf1;
+  --surface: #f4f7f9;
+  --text: #0d2130;
+  --text-muted: #3c5263;
+  --line: #a9b8c4;
+  --line-strong: #586d80;
+  --accent: #9e1259;
+  --on-accent: #ffffff;
+  --ok: #0a5c52;
+  --danger: #a3201a;
+  --inverse-bg: #0d2130;
+  --inverse-text: #f4f7f9;
+
+  --font-text: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-data: 'Sometype Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-small: 0.8125rem;
+  --t-data: 0.875rem;
+  --t-ui: 0.9375rem;
+  --t-body: 1.0625rem;
+  --t-lede: 1.25rem;
+  --t-h2: 1.625rem;
+  --t-h1: 2.5rem;
+  --t-display: 3.5rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --control: 44px;
+  --measure: 65ch;
+  --fast: 160ms;
+  --reveal: 280ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Night chart: a deep base with raised surfaces lighter than it. */
+  :root {
+    --bg: #0b1820;
+    --surface: #14252f;
+    --text: #dce6ec;
+    --text-muted: #9db0be;
+    --line: #2f4656;
+    --line-strong: #70899b;
+    --accent: #f27ab6;
+    --on-accent: #0b1820;
+    --ok: #62cbb9;
+    --danger: #ff9a90;
+    --inverse-bg: #dce6ec;
+    --inverse-text: #0b1820;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --t-h1: 2rem;
+    --t-display: 2.25rem;
+    --t-h2: 1.375rem;
+  }
+}

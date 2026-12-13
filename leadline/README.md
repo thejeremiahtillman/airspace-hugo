@@ -1,0 +1,95 @@
+# Leadline
+
+Sixteen network instruments in one app, run from your own machine. It joins the LAN scanner, ping,
+traceroute, port scanner, DNS and whois of a network analyzer with the certificate, HTTP, spider, mail,
+socket, subnet and MAC tools of a network toolbox.
+
+A browser cannot send ICMP, read the ARP table or open raw sockets. So Leadline has two halves: a small
+Node agent that does the network work on `127.0.0.1`, and a React app that drives it.
+
+## Run it
+
+Needs Node 20 or newer and pnpm 10.
+
+```sh
+pnpm install
+pnpm dev            # agent on 127.0.0.1:4177, app on http://localhost:5173
+```
+
+Or as one process, with the agent serving the built app:
+
+```sh
+pnpm build && pnpm start      # http://127.0.0.1:4177
+```
+
+`pnpm test` runs the core unit tests. `pnpm typecheck` checks all four packages.
+`node scripts/contrast.mjs` recomputes the colour contrast ratios.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `apps/agent` | Node HTTP server. One endpoint, `POST /api/run/:tool`, streams results as NDJSON. |
+| `apps/web` | React 19 and Vite app. One page per instrument, a shared target and a run log. |
+| `packages/core` | Pure TypeScript shared by both: IPv4 maths, parsers for ping, traceroute and ARP output, port lists, input checks. Unit tested. |
+| `packages/ui` | Design tokens, base styles and the form, ledger and sounding components. |
+
+## Instruments
+
+| Group | Instrument | How it works |
+|---|---|---|
+| This network | LAN sweep | One echo per address (up to a /22), then the system ARP table for hardware addresses, the bundled IEEE registry for makers, reverse DNS for names |
+| | Service discovery | mDNS (Bonjour) browse and a UPnP SSDP search |
+| | Wake on LAN | Magic packet to the subnet broadcast address, UDP port 9 |
+| Reach | Ping | System `ping`, parsed line by line. Falls back to timing TCP handshakes when there is no ping binary |
+| | Traceroute | System `traceroute` or `tracert`. Falls back to ping with a rising hop limit |
+| | Port scan | TCP connect scan, 256 at a time: open, closed or filtered, with the service banner when the server speaks first |
+| Names | DNS lookup | Ten record types, against any server. PTR for IP addresses |
+| | Resolver race | Median of three lookups against your resolver and four public ones |
+| | Whois | RDAP summary plus classic port 43 whois, following registry referrals |
+| Inspect | Certificate | TLS handshake, full chain, days to expiry, trust verdict |
+| | HTTP inspector | Manual redirect following, all headers, six security headers checked |
+| | Site spider | Same-site crawl up to 100 pages. Obeys robots.txt |
+| | Mail check | MX, SPF, DMARC, SMTP greeting and STARTTLS |
+| | Socket terminal | Raw TCP or TLS session you type into |
+| Reckon | Subnet calculator | Runs in the browser, no agent needed |
+| | MAC vendor | Lookup in the bundled IEEE registry |
+
+Left out on purpose: default-password checks against FTP, SSH and web logins, and Shodan device search.
+Not built yet: SSH and SFTP clients, Bluetooth scanning, speed test, traceroute on a map.
+
+## Safety
+
+The agent can scan and connect on your behalf, so it listens on `127.0.0.1` only and refuses any request
+whose `Host` or `Origin` is not this machine. That blocks other websites and DNS rebinding. Hostnames are
+validated before they reach a system command, and commands run without a shell.
+
+Scan and crawl only what you run or have permission to test.
+
+## Design
+
+Quality line: reads like a surveyor's field log, and every run ends in one sentence that answers the question.
+
+The look comes from hydrographic charts. Cool paper, ink-blue type, square corners, hairlines only inside
+tables. Latency is drawn as a depth profile and written in chart-sounding notation, with the tenth set
+small and low. Readings inside a sentence switch to the data typeface. Magenta, the colour charts reserve
+for navigation marks, is kept for the one primary action on a screen.
+
+Fonts, both self-hosted under the SIL Open Font License:
+
+- **Newsreader**, mostly in italic. Charts letter water features in italic serif, and it stays readable at 15px.
+- **Sometype Mono** for addresses and readings. Its slashed zero and wide digits keep `0`, `O`, `1` and `l` apart.
+
+Colour tokens and computed WCAG contrast (light theme, then dark):
+
+| Pair | Light | Dark |
+|---|---|---|
+| `--text` on `--bg` | 13.89:1 | 14.22:1 |
+| `--text` on `--surface` | 15.28:1 | 12.41:1 |
+| `--text-muted` on `--bg` | 6.88:1 | 8.05:1 |
+| `--text-muted` on `--surface` | 7.57:1 | 7.03:1 |
+| `--on-accent` on `--accent` | 7.82:1 | 7.06:1 |
+| `--ok` on `--bg` | 6.66:1 | 9.23:1 |
+| `--danger` on `--bg` | 6.39:1 | 8.82:1 |
+| `--line-strong` (field borders) on `--bg` | 4.53:1 | 4.92:1 |
+| `--line-strong` on `--surface` | 4.99:1 | 4.30:1 |

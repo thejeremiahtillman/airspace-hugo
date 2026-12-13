@@ -1,0 +1,81 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--t-body) / 1.5 var(--font-text);
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 400; font-style: italic; text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 1.05; letter-spacing: -0.015em; }
+h2 { font-size: var(--t-h2); line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-size: var(--t-lede); line-height: 1.2; }
+p { text-wrap: pretty; max-width: var(--measure); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, kbd, samp, .data { font-family: var(--font-data); font-size: var(--t-data); font-variant-numeric: tabular-nums; }
+
+/* Buttons. Square, flat. Magenta only on the primary action of the screen. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--control); min-width: var(--control); padding: 0 var(--s-5);
+  font: 600 var(--t-ui) / 1 var(--font-text); letter-spacing: 0.005em;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line-strong); border-radius: 0; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.btn:hover { background: var(--surface); }
+.btn:active { transform: translateY(1px); }
+.btn[data-variant='primary'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[data-variant='primary']:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+.btn:disabled { cursor: default; transform: none; }
+.btn:disabled:not([data-busy]) { color: var(--text-muted); border-style: dashed; background: transparent; }
+.btn[data-variant='primary'][data-busy] { background: var(--inverse-bg); border-color: var(--inverse-bg); color: var(--inverse-text); }
+
+/* Fields. Label above, always visible. The error sits under the input it belongs to. */
+.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field > label { font-size: var(--t-ui); font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: var(--control); padding: 0 var(--s-3);
+  font: 400 var(--t-ui) / 1.3 var(--font-data); color: var(--text);
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0;
+  transition: border-color var(--fast) var(--ease);
+}
+.field textarea { padding: var(--s-2) var(--s-3); min-height: 88px; resize: vertical; }
+.field select { cursor: pointer; font-family: var(--font-text); }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--text); }
+.field input[aria-invalid='true'] { border-color: var(--danger); border-width: 2px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.field .hint { font-size: var(--t-small); color: var(--text-muted); }
+.field .error { font-size: var(--t-ui); color: var(--danger); font-weight: 600; }
+.check { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control); font-size: var(--t-ui); font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--text); cursor: pointer; }
+
+/* Ledger. The one place rules earn their keep: they tie a reading to its row. */
+.ledger-wrap { overflow-x: auto; max-width: 100%; }
+.ledger { width: 100%; border-collapse: collapse; font-size: var(--t-ui); }
+.ledger caption { text-align: left; font-style: italic; font-size: var(--t-lede); padding-bottom: var(--s-2); }
+.ledger th { text-align: left; font-weight: 600; font-size: var(--t-small); color: var(--text-muted); padding: var(--s-2) var(--s-4) var(--s-2) 0; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.ledger td { padding: var(--s-2) var(--s-4) var(--s-2) 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.ledger th:last-child, .ledger td:last-child { padding-right: 0; }
+.ledger .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ledger .mono { font-family: var(--font-data); font-size: var(--t-data); overflow-wrap: anywhere; }
+.ledger tbody tr { animation: arrive var(--reveal) var(--ease); }
+.ledger-empty { color: var(--text-muted); font-style: italic; }
+
+/* Sounding: the chart way to write 12.4, with the tenth set small and low. */
+.snd { font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.snd sub { font-size: 0.68em; vertical-align: baseline; position: relative; top: 0.32em; margin-left: 0.06em; }
+.snd .unit { font-family: var(--font-text); font-style: italic; font-size: 0.85em; margin-left: 0.3em; color: var(--text-muted); }
+
+@keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+a.btn { text-decoration: none; }
+.ledger .num { white-space: nowrap; }
