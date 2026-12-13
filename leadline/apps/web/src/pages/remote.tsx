@@ -1,11 +1,28 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
-import { Button, CheckField, Ledger, SelectField, TextField } from '@leadline/ui';
+import { Button, CheckField, FormTried, Ledger, SelectField, TextField } from '@leadline/ui';
 import { hostError, portError, useHostField } from '../fields';
 import { Facts, RunForm, RunStatus, ToolPage } from '../parts';
 import { useRun, type Run } from '../useRun';
+import { PasswordInput } from '@/components/ui/password-input';
+
+/** Label, hint and error around the Rare UI password input, matching the other fields. */
+function SecretField({ label, value, onChange, hint, required }: { label: string; value: string; onChange: (v: string) => void; hint?: string; required?: string }) {
+  const id = useId();
+  const tried = useContext(FormTried);
+  const [touched, setTouched] = useState(false);
+  const problem = required && !value ? required : undefined;
+  const show = (touched || tried) && problem;
+  return (
+    <div className="secret">
+      <label htmlFor={id}>{label}</label>
+      <PasswordInput id={id} value={value} onChange={onChange} autoComplete="off" onBlur={() => setTouched(true)} data-invalid={problem ? 'true' : undefined} aria-invalid={show ? true : undefined} aria-describedby={show || hint ? `${id}-d` : undefined} />
+      {show ? <span className="error" id={`${id}-d`}>{problem}</span> : hint ? <span className="hint" id={`${id}-d`}>{hint}</span> : null}
+    </div>
+  );
+}
 
 /** Sign-in fields shared by the terminal and the file browser. Secrets stay in memory only. */
 function useSignIn() {
@@ -30,7 +47,7 @@ function useSignIn() {
       <TextField label="User name" value={user} onChange={setUser} placeholder="root" autoComplete="username" validate={(v) => (v.trim() ? undefined : 'Enter the user name to sign in as.')} />
       <SelectField label="Sign in with" value={auth} onChange={setAuth} options={[['password', 'A password'], ['key', 'A private key']]} />
       {auth === 'password' ? (
-        <TextField label="Password" value={password} onChange={setPassword} type="password" autoComplete="off" validate={(v) => (v ? undefined : 'Enter the password.')} />
+        <SecretField label="Password" value={password} onChange={setPassword} required="Enter the password." />
       ) : (
         <>
           <div className="field">
@@ -38,7 +55,7 @@ function useSignIn() {
             <textarea id={keyId} value={key} onChange={(e) => setKey(e.target.value)} spellCheck={false} placeholder="-----BEGIN OPENSSH PRIVATE KEY-----" aria-describedby={`${keyId}-h`} />
             <span className="hint" id={`${keyId}-h`}>Paste the contents of the key file, such as ~/.ssh/id_ed25519.</span>
           </div>
-          <TextField label="Key passphrase" value={passphrase} onChange={setPassphrase} type="password" autoComplete="off" hint="Leave empty if the key has none." />
+          <SecretField label="Key passphrase" value={passphrase} onChange={setPassphrase} hint="Leave empty if the key has none." />
         </>
       )}
       {/host key .* has changed/.test(run.error) || accept ? <CheckField label="Accept the new host key" checked={accept} onChange={setAccept} /> : null}

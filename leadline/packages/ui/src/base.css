@@ -20,7 +20,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 code, kbd, samp, .data { font-family: var(--font-data); font-size: var(--t-data); font-variant-numeric: tabular-nums; }
 
-/* Buttons. Square, flat. Magenta only on the primary action of the screen. */
+/* Buttons. Square, flat. The accent only on the primary action of the screen. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: var(--control); min-width: var(--control); padding: 0 var(--s-5);

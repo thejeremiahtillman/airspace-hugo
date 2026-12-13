@@ -80,10 +80,10 @@ Scan and crawl only what you run or have permission to test.
 
 Quality line: reads like a surveyor's field log, and every run ends in one sentence that answers the question.
 
-The look comes from hydrographic charts. Cool paper, ink-blue type, square corners, hairlines only inside
+The look comes from hydrographic charts. Sea-glass paper, green-black type, square corners, hairlines only inside
 tables. Latency is drawn as a depth profile and written in chart-sounding notation, with the tenth set
-small and low. Readings inside a sentence switch to the data typeface. Magenta, the colour charts reserve
-for navigation marks, is kept for the one primary action on a screen.
+small and low. Readings inside a sentence switch to the data typeface. The palette is called Deep water.
+Its dark teal accent is kept for the one primary action on a screen.
 
 Fonts, both self-hosted under the SIL Open Font License:
 
@@ -94,12 +94,24 @@ Colour tokens and computed WCAG contrast (light theme, then dark):
 
 | Pair | Light | Dark |
 |---|---|---|
-| `--text` on `--bg` | 13.89:1 | 14.22:1 |
-| `--text` on `--surface` | 15.28:1 | 12.41:1 |
-| `--text-muted` on `--bg` | 6.88:1 | 8.05:1 |
-| `--text-muted` on `--surface` | 7.57:1 | 7.03:1 |
-| `--on-accent` on `--accent` | 7.82:1 | 7.06:1 |
-| `--ok` on `--bg` | 6.66:1 | 9.23:1 |
-| `--danger` on `--bg` | 6.39:1 | 8.82:1 |
-| `--line-strong` (field borders) on `--bg` | 4.53:1 | 4.92:1 |
-| `--line-strong` on `--surface` | 4.99:1 | 4.30:1 |
+| `--text` on `--bg` | 13.74:1 | 14.27:1 |
+| `--text` on `--surface` | 15.17:1 | 12.34:1 |
+| `--text-muted` on `--bg` | 6.73:1 | 8.08:1 |
+| `--text-muted` on `--surface` | 7.43:1 | 6.99:1 |
+| `--on-accent` on `--accent` | 6.92:1 | 10.04:1 |
+| `--ok` on `--bg` | 6.77:1 | 10.08:1 |
+| `--danger` on `--bg` | 6.32:1 | 8.89:1 |
+| `--line-strong` (field borders) on `--bg` | 4.47:1 | 4.83:1 |
+| `--line-strong` on `--surface` | 4.93:1 | 4.17:1 |
+
+## Credits
+
+Two components come from [Rare UI](https://rareui.com) by Swami Malode: the animated counter on the speed
+test and the password field on the SSH and SFTP sign-in forms. Both live in `apps/web/src/components/ui`
+with their changes listed at the top of each file, and both were restyled to the rules above: no gradient
+mask, no bounce, square corners, token colours, 44px toggle. They bring in Motion and Tailwind 4, which is
+loaded without its reset so the base styles here stay in charge.
+
+Rare UI is licensed MIT with the Commons Clause and an attribution condition. Keep the visible link to
+rareui.com (it sits on the Overview page), keep the notice in the source files, and do not sell or
+redistribute the components on their own. The licence text is in `apps/web/src/components/ui/RAREUI-LICENSE`.

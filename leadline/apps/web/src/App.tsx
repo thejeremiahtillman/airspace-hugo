@@ -8,10 +8,11 @@ import { Dns, Resolvers, Whois } from './pages/names';
 import { Certificate, Http, Mail, Socket, Spider } from './pages/inspect';
 import { Subnet, Vendor } from './pages/reckon';
 import { Log, NotFound } from './pages/misc';
-import { Bluetooth, Speed } from './pages/extras';
 
 // The terminal is the heaviest part of the app, so it loads only when someone opens it.
 const Ssh = lazy(() => import('./pages/remote').then((m) => ({ default: m.Ssh })));
+const Speed = lazy(() => import('./pages/extras').then((m) => ({ default: m.Speed })));
+const Bluetooth = lazy(() => import('./pages/extras').then((m) => ({ default: m.Bluetooth })));
 const Sftp = lazy(() => import('./pages/remote').then((m) => ({ default: m.Sftp })));
 
 /** null while the first check is in flight, then true or false. */

@@ -82,6 +82,7 @@ export function Home() {
             </ul>
           </section>
         ))}
+        <p className="credits">The password field and the rolling speed-test digits are adapted from <a href="https://rareui.com" target="_blank" rel="noreferrer">Rare UI</a>.</p>
       </div>
     </article>
   );

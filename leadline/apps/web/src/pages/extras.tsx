@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { Button, Ledger, SelectField, Sounding } from '@leadline/ui';
 import { Facts, RunForm, RunStatus, State, ToolPage } from '../parts';
 import { useRun } from '../useRun';
+import { AnimatedCounter } from '@/components/ui/animated-counter';
+
+const Reading = ({ value, unit }: { value: number | null | undefined; unit: string }) =>
+  value === null || value === undefined ? <Sounding value={null} /> : (
+    <span className="snd"><AnimatedCounter value={value} decimals={1} duration={0.35} separator="" suffix={<span className="unit">{unit}</span>} /></span>
+  );
 
 export function Speed() {
   const [seconds, setSeconds] = useState('8');
@@ -25,9 +31,9 @@ export function Speed() {
       <RunStatus run={run} working={phase === 'up' ? 'Measuring upload.' : phase === 'down' ? 'Measuring download.' : 'Measuring delay to the test site.'} />
       {m.latency !== undefined || m.down !== undefined ? (
         <dl className="big-three">
-          <div><dt>Download</dt><dd>{m.down === undefined ? <Sounding value={null} /> : <Sounding value={m.down} unit="Mbps" />}</dd></div>
-          <div><dt>Upload</dt><dd>{m.up === undefined ? <Sounding value={null} /> : <Sounding value={m.up} unit="Mbps" />}</dd></div>
-          <div><dt>Delay</dt><dd><Sounding value={m.latency} /></dd></div>
+          <div><dt>Download</dt><dd><Reading value={m.down} unit="Mbps" /></dd></div>
+          <div><dt>Upload</dt><dd><Reading value={m.up} unit="Mbps" /></dd></div>
+          <div><dt>Delay</dt><dd><Reading value={m.latency} unit="ms" /></dd></div>
         </dl>
       ) : null}
       {m.site ? <Facts items={[['Test site', <span className="data">Cloudflare {m.site}</span>]]} /> : null}

@@ -1,0 +1,12 @@
+/*
+ * Tailwind is here only for the two components taken from Rare UI (src/components/ui).
+ * Utilities and theme are loaded without Tailwind's reset, so the Leadline base styles stay in charge.
+ */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './components/ui';
+
+@theme inline {
+  --font-mono: var(--font-data);
+}

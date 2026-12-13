@@ -1,6 +1,6 @@
 /*
- * Leadline tokens. The look comes from hydrographic charts: cool paper, ink-blue type,
- * magenta kept for the one thing that matters, square corners, hairlines only in ledgers.
+ * Leadline tokens, the Deep water palette. The look comes from hydrographic charts: sea-glass paper,
+ * green-black ink, dark teal kept for the one thing that matters, square corners, hairlines only in ledgers.
  * Contrast ratios are computed by scripts/contrast.mjs and listed in the README.
  */
 @font-face {
@@ -28,18 +28,18 @@
 :root {
   color-scheme: light dark;
 
-  --bg: #e6edf1;
-  --surface: #f4f7f9;
-  --text: #0d2130;
-  --text-muted: #3c5263;
-  --line: #a9b8c4;
-  --line-strong: #586d80;
-  --accent: #9e1259;
+  --bg: #e4eeec;
+  --surface: #f3f8f7;
+  --text: #0c2422;
+  --text-muted: #3a5653;
+  --line: #a3bab6;
+  --line-strong: #55716d;
+  --accent: #00646b;
   --on-accent: #ffffff;
-  --ok: #0a5c52;
-  --danger: #a3201a;
-  --inverse-bg: #0d2130;
-  --inverse-text: #f4f7f9;
+  --ok: #1c5c2e;
+  --danger: #a3221f;
+  --inverse-bg: #0c2422;
+  --inverse-text: #f3f8f7;
 
   --font-text: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-data: 'Sometype Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -73,18 +73,18 @@
 @media (prefers-color-scheme: dark) {
   /* Night chart: a deep base with raised surfaces lighter than it. */
   :root {
-    --bg: #0b1820;
-    --surface: #14252f;
-    --text: #dce6ec;
-    --text-muted: #9db0be;
-    --line: #2f4656;
-    --line-strong: #70899b;
-    --accent: #f27ab6;
-    --on-accent: #0b1820;
-    --ok: #62cbb9;
-    --danger: #ff9a90;
-    --inverse-bg: #dce6ec;
-    --inverse-text: #0b1820;
+    --bg: #091a19;
+    --surface: #122826;
+    --text: #d9e9e6;
+    --text-muted: #98b4af;
+    --line: #2a4744;
+    --line-strong: #6b8b86;
+    --accent: #5fd3d6;
+    --on-accent: #091a19;
+    --ok: #86d48f;
+    --danger: #ff9c93;
+    --inverse-bg: #d9e9e6;
+    --inverse-text: #091a19;
   }
 }
 

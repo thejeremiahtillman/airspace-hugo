@@ -144,3 +144,11 @@ td .linkish { min-height: 0; padding: 0; }
 .big-three .snd { font-size: var(--t-display); line-height: 1.1; letter-spacing: -0.04em; }
 .big-three .snd .unit { font-size: var(--t-lede); letter-spacing: 0; }
 .field input[type="file"] { border: 0; padding: 0; background: none; }
+
+/* Wrapper for the Rare UI password input. Kept apart from .field so those input rules do not reach inside it. */
+.secret { display: grid; gap: var(--s-1); min-width: 0; }
+.secret > label { font-size: var(--t-ui); font-weight: 600; }
+.secret .hint { font-size: var(--t-small); color: var(--text-muted); }
+.secret .error { font-size: var(--t-ui); color: var(--danger); font-weight: 600; }
+.secret:has([aria-invalid='true']) [data-slot='password-input-field'] { border-color: var(--danger); border-width: 2px; }
+.credits { font-size: var(--t-ui); color: var(--text-muted); padding-top: var(--s-5); }
