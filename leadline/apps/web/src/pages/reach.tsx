@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { portSpecError } from '@leadline/core';
-import { Ledger, SelectField, Sounding, TextField } from '@leadline/ui';
+import { CheckField, Ledger, SelectField, Sounding, TextField } from '@leadline/ui';
+
 import { hostError, useHostField } from '../fields';
 import { Facts, Onward, RunForm, RunStatus, State, ToolPage } from '../parts';
 import { Profile } from '../Profile';
 import { useRun } from '../useRun';
+
+// The coastline data is 55 KB, so the map loads only when a route has been located.
+const RouteMap = lazy(() => import('../RouteMap').then((m) => ({ default: m.RouteMap })));
 
 export function Ping() {
   const f = useHostField();
@@ -61,6 +65,7 @@ export function Ping() {
 export function Trace() {
   const f = useHostField();
   const [maxHops, setMaxHops] = useState('30');
+  const [locate, setLocate] = useState(false);
   const run = useRun('trace');
   const rows = [...run.rows].sort((a, b) => a.hop - b.hop);
   return (
@@ -70,15 +75,22 @@ export function Trace() {
         <>
           <p>Each station on the chart is one router. A sudden drop that stays deep for every later hop marks the slow link. A single deep hop that recovers is a router that is slow to reply, not slow to forward.</p>
           <p>Routers that stay silent are drawn as broken lines. Traffic still passes through them.</p>
+          <p>The map sends each public router address to ipwho.is to ask where it is. Addresses inside your own network are never sent. Positions are good to a city at best, and a router can sit far from where its owner is registered.</p>
         </>
       }
     >
-      <RunForm run={run} onRun={() => (f.commit(), run.start({ host: f.host, maxHops: Number(maxHops) }, f.clean))} verb="Trace" busy="Tracing…">
+      <RunForm run={run} onRun={() => (f.commit(), run.start({ host: f.host, maxHops: Number(maxHops), locate }, f.clean))} verb="Trace" busy="Tracing…">
         <TextField label="Host" value={f.host} onChange={f.setHost} placeholder="example.com" validate={hostError} inputMode="url" />
         <SelectField label="Give up after" value={maxHops} onChange={setMaxHops} options={[['15', '15 hops'], ['30', '30 hops'], ['64', '64 hops']]} />
+        <CheckField label="Plot the route on a map" checked={locate} onChange={setLocate} />
       </RunForm>
       <RunStatus run={run} working={`Tracing the route to ${run.target}.`} />
       <Profile points={rows.map((r) => ({ label: String(r.hop), value: r.rtt }))} caption={`Delay at each hop on the way to ${run.target}, in milliseconds.`} />
+      {rows.some((r) => typeof r.lat === 'number') ? (
+        <Suspense fallback={null}>
+        <RouteMap stops={rows.filter((r) => typeof r.lat === 'number').map((r) => ({ label: String(r.hop), lat: r.lat, lon: r.lon }))} caption={`Where the located routers on the way to ${run.target} sit.`} />
+        </Suspense>
+      ) : null}
       <Ledger
         rows={rows}
         rowKey={(r) => r.id}
@@ -86,6 +98,7 @@ export function Trace() {
           { head: 'Hop', cell: (r) => r.hop, num: true },
           { head: 'Router', cell: (r) => r.ip ?? <State kind="dull">silent</State>, mono: true },
           { head: 'Name', cell: (r) => r.name ?? '' },
+          ...(locate ? [{ head: 'Place', cell: (r: (typeof rows)[number]) => [r.place, r.network].filter(Boolean).join(', ') }] : []),
           { head: 'Delay', cell: (r) => (r.rtt === null ? '' : <><Sounding value={r.rtt} />{r.approx ? <span className="aside"> rough</span> : null}</>), num: true },
           { head: 'Next', cell: (r) => (r.ip ? <Onward to={`/whois?host=${r.ip}`}>Whois</Onward> : '') },
         ]}

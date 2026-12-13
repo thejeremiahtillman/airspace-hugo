@@ -3,6 +3,7 @@ import net from 'node:net';
 import tls from 'node:tls';
 import { randomUUID } from 'node:crypto';
 import { isHostname } from '@leadline/core';
+import { sessions } from '../sessions';
 import { host, int, ms, printable, resolveHost, sleep, str, UserError, type Tool } from '../util';
 
 export const cert: Tool = async (p, ctx) => {
@@ -255,8 +256,6 @@ export const mail: Tool = async (p, ctx) => {
   return problems ? `${problems} ${problems === 1 ? 'problem' : 'problems'} in the mail setup of ${domain}` : `Mail setup of ${domain} passes every check`;
 };
 
-/** Open raw connections, keyed by session id, so the send endpoint can write to them. */
-export const sessions = new Map<string, net.Socket>();
 
 export const socket: Tool = async (p, ctx) => {
   const name = host(p);
@@ -268,7 +267,7 @@ export const socket: Tool = async (p, ctx) => {
   let bytes = 0;
   await new Promise<void>((resolve, reject) => {
     const onUp = () => {
-      sessions.set(id, sock);
+      sessions.set(id, { write: (data) => void sock.write(data) });
       ctx.meta({ session: id, address, connected: true });
     };
     const sock: net.Socket = secure

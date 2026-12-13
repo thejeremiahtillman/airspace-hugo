@@ -15,6 +15,7 @@ export function LanSweep() {
       notes={
         <>
           <p>The sweep sends one echo to each address, then reads the system’s ARP table for hardware addresses. A device that ignores echoes but shows up in ARP is listed as silent.</p>
+          <p>Each device that answers is also asked for its own name over NetBIOS (Windows, NAS boxes, printers) and SNMP (switches, access points).</p>
           <p>Phones often report a private, randomised hardware address. That is by design and has no maker.</p>
           <p>Ranges are capped at 1,022 addresses (a /22).</p>
         </>
@@ -39,7 +40,8 @@ export function LanSweep() {
         empty={run.status === 'done' ? 'Nothing answered on that range. Check that you are on the network you meant to sweep.' : undefined}
         columns={[
           { head: 'Address', cell: (r) => <>{r.ip}{r.self ? <span className="aside"> this machine</span> : r.gateway ? <span className="aside"> gateway</span> : null}</>, mono: true },
-          { head: 'Name', cell: (r) => r.name ?? '' },
+          { head: 'Name', cell: (r) => r.name ?? r.netbios ?? r.snmp ?? '' },
+          { head: 'Says it is', cell: (r) => [r.netbios && `${r.netbios} (NetBIOS)`, r.snmp && `${r.snmp} (SNMP)`].filter(Boolean).join(', ') },
           { head: 'Hardware address', cell: (r) => r.mac ?? '', mono: true },
           { head: 'Maker', cell: (r) => r.vendor ?? '' },
           { head: 'Round trip', cell: (r) => (r.answered ? <Sounding value={r.rtt} /> : <State kind="dull">silent</State>), num: true },

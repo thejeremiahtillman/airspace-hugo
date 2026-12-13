@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { GROUPS } from './catalogue';
 import { Home } from './pages/Home';
@@ -8,6 +8,11 @@ import { Dns, Resolvers, Whois } from './pages/names';
 import { Certificate, Http, Mail, Socket, Spider } from './pages/inspect';
 import { Subnet, Vendor } from './pages/reckon';
 import { Log, NotFound } from './pages/misc';
+import { Bluetooth, Speed } from './pages/extras';
+
+// The terminal is the heaviest part of the app, so it loads only when someone opens it.
+const Ssh = lazy(() => import('./pages/remote').then((m) => ({ default: m.Ssh })));
+const Sftp = lazy(() => import('./pages/remote').then((m) => ({ default: m.Sftp })));
 
 /** null while the first check is in flight, then true or false. */
 function useAgent(): boolean | null {
@@ -64,6 +69,7 @@ export function App() {
             <strong>The agent is not running.</strong> Leadline’s instruments run from a small program on this machine. Start it with <code>pnpm dev</code> in the project folder. This notice clears itself once it answers.
           </p>
         ) : null}
+        <Suspense fallback={<p className="status-note" role="status">Loading the instrument…</p>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sweep" element={<LanSweep />} />
@@ -80,11 +86,16 @@ export function App() {
           <Route path="/spider" element={<Spider />} />
           <Route path="/mail" element={<Mail />} />
           <Route path="/socket" element={<Socket />} />
+          <Route path="/bluetooth" element={<Bluetooth />} />
+          <Route path="/speed" element={<Speed />} />
+          <Route path="/ssh" element={<Ssh />} />
+          <Route path="/sftp" element={<Sftp />} />
           <Route path="/subnet" element={<Subnet />} />
           <Route path="/vendor" element={<Vendor />} />
           <Route path="/log" element={<Log />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
     </div>
   );

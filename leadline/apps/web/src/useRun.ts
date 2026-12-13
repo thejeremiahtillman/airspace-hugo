@@ -44,7 +44,9 @@ function reduce(s: RunState, e: RunEvent): RunState {
  * Runs one instrument on the agent and folds its event stream into state.
  * Rows that share an id are merged, so a late fact (a hostname, a maker) fills in its row.
  */
-export function useRun(tool: string, opts: { log?: boolean } = {}) {
+export function useRun(tool: string, opts: { log?: boolean; onRow?: (data: Record<string, any>) => void } = {}) {
+  const onRow = useRef(opts.onRow);
+  onRow.current = opts.onRow;
   const [state, setState] = useState<RunState>(IDLE);
   const ctl = useRef<AbortController | null>(null);
 
@@ -65,6 +67,8 @@ export function useRun(tool: string, opts: { log?: boolean } = {}) {
       setState(s);
       const apply = (e: RunEvent) => {
         if (ctl.current !== mine) return;
+        // A terminal stream has no end, so its rows go straight to the caller instead of piling up in state.
+        if (e.t === 'row' && onRow.current) return onRow.current(e.data);
         s = reduce(s, e);
         setState(s);
       };

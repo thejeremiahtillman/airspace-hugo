@@ -23,7 +23,7 @@ main:focus { outline: none; }
   .side-nav { display: block; margin-top: var(--s-4); }
   .side-nav section { margin-top: var(--s-4); }
   .side-nav h2 { font-size: var(--t-ui); color: var(--text-muted); padding: 0 var(--s-3) var(--s-1); letter-spacing: 0; }
-  .side-nav a { min-height: 32px; }
+  .side-nav a { min-height: 30px; }
   .wordmark { padding: 0 var(--s-3); font-size: 2rem; }
   main { padding: var(--s-7) 0 var(--s-9); }
 }
@@ -32,7 +32,7 @@ main:focus { outline: none; }
 .page { display: grid; gap: var(--s-7) var(--s-8); grid-template-columns: minmax(0, 1fr); }
 .page-head { display: grid; gap: var(--s-4); justify-items: start; }
 .lede { font-size: var(--t-lede); line-height: 1.4; max-width: 52ch; color: var(--text-muted); }
-.page-body { display: grid; gap: var(--s-6); min-width: 0; align-content: start; }
+.page-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); min-width: 0; align-content: start; }
 .margin { display: grid; gap: var(--s-4); align-content: start; font-size: var(--t-ui); line-height: 1.45; color: var(--text-muted); max-width: 60ch; }
 .margin strong { color: var(--text); }
 
@@ -123,3 +123,24 @@ p .onward { font-size: inherit; margin-right: 0; padding: 0; }
 
 .lost-mark { width: min(100%, 320px); stroke: var(--text); stroke-width: 1.5; fill: none; }
 .lost-mark text { font: italic 400 15px var(--font-text); fill: var(--text-muted); stroke: none; }
+
+/* Route map: land is a flat tint, the route is ink. */
+.m-land { fill: var(--line); stroke: none; }
+.m-route { fill: none; stroke: var(--text); stroke-width: 1.25; stroke-linejoin: round; }
+.m-label { font: 400 11px var(--font-data); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+
+/* Terminal and file browser. */
+.term { overflow: hidden; background: var(--surface); padding: var(--s-3); height: min(60vh, 520px); min-height: 280px; }
+.term .xterm { height: 100%; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--font-data); font-size: var(--t-data); }
+.crumbs button, .linkish { font: inherit; color: inherit; background: none; border: 0; padding: 0 var(--s-1); min-height: var(--control); min-width: 28px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-align: left; overflow-wrap: anywhere; }
+.crumbs button:hover, .linkish:hover { text-decoration-thickness: 2px; }
+td .linkish { min-height: 0; padding: 0; }
+.row-actions { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+.file-input { font: 400 var(--t-ui) var(--font-text); min-height: var(--control); max-width: 100%; }
+.file-input::file-selector-button { font: 600 var(--t-ui) var(--font-text); min-height: var(--control); padding: 0 var(--s-4); margin-right: var(--s-3); background: transparent; color: var(--text); border: 1px solid var(--line-strong); border-radius: 0; cursor: pointer; }
+.big-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--s-5); }
+.big-three dt { font-size: var(--t-ui); font-weight: 600; color: var(--text-muted); }
+.big-three .snd { font-size: var(--t-display); line-height: 1.1; letter-spacing: -0.04em; }
+.big-three .snd .unit { font-size: var(--t-lede); letter-spacing: 0; }
+.field input[type="file"] { border: 0; padding: 0; background: none; }

@@ -17,8 +17,9 @@ export const GROUPS: Group[] = [
     name: 'This network',
     about: 'What is plugged in around you.',
     items: [
-      { id: 'lanscan', path: '/sweep', name: 'LAN sweep', blurb: 'Lists every device that answers on your subnet, with its hardware address and maker.' },
+      { id: 'lanscan', path: '/sweep', name: 'LAN sweep', blurb: 'Lists every device that answers on your subnet, with its hardware address, maker and the name it gives itself.' },
       { id: 'discover', path: '/services', name: 'Service discovery', blurb: 'Listens for printers, speakers, TVs and anything else that announces itself over Bonjour or UPnP.' },
+      { id: 'bluetooth', path: '/bluetooth', name: 'Bluetooth', blurb: 'Lists the Bluetooth devices around this machine and reads what a chosen one offers.' },
       { id: 'wol', path: '/wake', name: 'Wake on LAN', blurb: 'Sends the packet that switches a sleeping machine back on.' },
     ],
   },
@@ -27,7 +28,8 @@ export const GROUPS: Group[] = [
     about: 'Whether a host answers, and by what road.',
     items: [
       { id: 'ping', path: '/ping', name: 'Ping', blurb: 'Times round trips to a host and counts the ones that never come back.' },
-      { id: 'trace', path: '/trace', name: 'Traceroute', blurb: 'Names each router between you and a host, and shows where the delay piles up.' },
+      { id: 'trace', path: '/trace', name: 'Traceroute', blurb: 'Names each router between you and a host, shows where the delay piles up, and can plot the route on a map.' },
+      { id: 'speed', path: '/speed', name: 'Speed test', blurb: 'Measures download, upload and delay between this machine and the nearest Cloudflare site.' },
       { id: 'ports', path: '/ports', name: 'Port scan', blurb: 'Knocks on TCP ports and sorts them into open, closed and filtered.' },
     ],
   },
@@ -49,6 +51,14 @@ export const GROUPS: Group[] = [
       { id: 'spider', path: '/spider', name: 'Site spider', blurb: 'Walks a site’s own links, reads its robots.txt and lists the outside sites it points to.' },
       { id: 'mail', path: '/mail', name: 'Mail check', blurb: 'Tests a domain’s MX, SPF and DMARC records and greets its mail server.' },
       { id: 'socket', path: '/socket', name: 'Socket terminal', blurb: 'Opens a raw TCP or TLS connection so you can type a protocol by hand.' },
+    ],
+  },
+  {
+    name: 'Sign in',
+    about: 'Work on a machine you hold an account on.',
+    items: [
+      { id: 'ssh', path: '/ssh', name: 'SSH terminal', blurb: 'Opens a shell on a remote machine, with host key checking.' },
+      { id: 'sftp', path: '/sftp', name: 'SFTP files', blurb: 'Browses a remote machine’s folders, and views, uploads, downloads, renames and deletes files.' },
     ],
   },
   {

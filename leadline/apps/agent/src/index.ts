@@ -8,10 +8,13 @@ import { UserError, type Ctx, type Params, type Tool } from './util';
 import { ping, ports, trace } from './tools/reach';
 import { discover, lanscan, netinfo, vendor, wol } from './tools/network';
 import { dnsLookup, resolvers, whois } from './tools/names';
-import { cert, http as httpTool, mail, sessions, socket, spider } from './tools/inspect';
+import { cert, http as httpTool, mail, socket, spider } from './tools/inspect';
+import { bluetooth, speed } from './tools/extras';
+import { sftp, ssh } from './tools/remote';
+import { sessions } from './sessions';
 
 const TOOLS: Record<string, Tool> = {
-  netinfo, lanscan, discover, wol, vendor, ping, trace, ports, dns: dnsLookup, resolvers, whois, cert, http: httpTool, spider, mail, socket,
+  netinfo, lanscan, discover, wol, vendor, ping, trace, ports, dns: dnsLookup, resolvers, whois, cert, http: httpTool, spider, mail, socket, speed, bluetooth, ssh, sftp,
 };
 
 const PORT = Number(process.env.LEADLINE_PORT ?? AGENT_PORT);
@@ -105,17 +108,35 @@ const server = http.createServer(async (req, res) => {
     if (!trusted(req)) return json(res, 403, { error: 'Leadline only answers pages served from this machine.' });
     if (!url.pathname.startsWith('/api/')) return req.method === 'GET' ? serveStatic(url, res) : json(res, 405, { error: 'Method not allowed' });
     if (url.pathname === '/api/health') return json(res, 200, { ok: true, hostname: os.hostname(), platform: process.platform });
+    const sid = /^\/api\/(?:socket|session)\/([0-9a-f-]{36})\/(send|call|file)$/.exec(url.pathname);
+    const session = sid ? sessions.get(sid[1]!) : undefined;
+    if (sid && !session) return json(res, 410, { error: 'That connection has closed. Connect again.' });
+    if (session && sid![2] === 'file') {
+      const file = url.searchParams.get('path') ?? '';
+      if (req.method === 'GET' && session.download) {
+        const { size, stream } = await session.download(file);
+        res.writeHead(200, {
+          'content-type': 'application/octet-stream',
+          'content-length': size,
+          'content-disposition': `attachment; filename*=UTF-8''${encodeURIComponent(path.posix.basename(file))}`,
+        });
+        stream.on('error', () => res.destroy());
+        return void stream.pipe(res);
+      }
+      if (req.method === 'POST' && session.upload && (req.headers['content-type'] ?? '').includes('application/octet-stream')) {
+        await session.upload(file, req);
+        return json(res, 200, { ok: true });
+      }
+      return json(res, 405, { error: 'Method not allowed' });
+    }
     if (req.method !== 'POST' || !(req.headers['content-type'] ?? '').includes('application/json')) return json(res, 405, { error: 'Send JSON with POST.' });
     const run = /^\/api\/run\/([a-z]+)$/.exec(url.pathname);
     if (run && TOOLS[run[1]!]) return await runTool(TOOLS[run[1]!]!, req, res);
-    const send = /^\/api\/socket\/([0-9a-f-]{36})\/send$/.exec(url.pathname);
-    if (send) {
-      const sock = sessions.get(send[1]!);
-      if (!sock) return json(res, 410, { error: 'That connection has closed. Connect again.' });
-      const body = await readJson(req);
-      sock.write(String(body.data ?? ''));
+    if (session && sid![2] === 'send' && session.write) {
+      session.write(String((await readJson(req)).data ?? ''));
       return json(res, 200, { ok: true });
     }
+    if (session && sid![2] === 'call' && session.call) return json(res, 200, await session.call(await readJson(req)));
     json(res, 404, { error: 'No such instrument.' });
   } catch (e) {
     if (!res.headersSent) json(res, e instanceof UserError ? 400 : 500, { error: (e as Error).message });

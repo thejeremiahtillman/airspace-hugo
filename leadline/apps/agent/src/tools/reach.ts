@@ -1,4 +1,5 @@
 import { parsePingLine, parsePortSpec, parseTraceLine, rttStats, SERVICES } from '@leadline/core';
+import { locate } from './extras';
 import { host, int, NoBinary, pool, resolveHost, reverse, run, str, tcpProbe, UserError, type Ctx, type Tool } from '../util';
 
 const P = process.platform;
@@ -85,11 +86,13 @@ export const trace: Tool = async (p, ctx) => {
   ctx.meta({ address });
   let reached = false;
   let last = 0;
+  const pending: Promise<void>[] = [];
   const hop = (n: number, ip: string | null, rtt: number | null, approx = false) => {
     last = Math.max(last, n);
     if (ip === address) reached = true;
     ctx.row(n, { hop: n, ip, rtt, approx });
     if (ip) void reverse(ip).then((name) => name && !ctx.signal.aborted && ctx.row(n, { name }));
+    if (ip && p.locate === true) pending.push(locate(ip, ctx.signal).then((geo) => void (geo && !ctx.signal.aborted && ctx.row(n, geo))));
   };
   const viaSystem = async () => {
     const [cmd, args] =
@@ -129,6 +132,7 @@ export const trace: Tool = async (p, ctx) => {
       throw e2;
     }
   }
+  await Promise.all(pending);
   await new Promise((r) => setTimeout(r, 300)); // let the last reverse lookups land
   return reached ? `Reached ${name} in ${last} hops` : `Stopped after ${last} hops without reaching ${name}`;
 };

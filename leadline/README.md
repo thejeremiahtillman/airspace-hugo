@@ -1,8 +1,8 @@
 # Leadline
 
-Sixteen network instruments in one app, run from your own machine. It joins the LAN scanner, ping,
-traceroute, port scanner, DNS and whois of a network analyzer with the certificate, HTTP, spider, mail,
-socket, subnet and MAC tools of a network toolbox.
+Twenty network instruments in one app, run from your own machine. It joins the LAN scanner, ping,
+traceroute, port scanner, DNS, whois and speed test of a network analyzer with the SSH, SFTP, certificate,
+HTTP, spider, mail, socket, Bluetooth, subnet and MAC tools of a network toolbox.
 
 A browser cannot send ICMP, read the ARP table or open raw sockets. So Leadline has two halves: a small
 Node agent that does the network work on `127.0.0.1`, and a React app that drives it.
@@ -38,11 +38,13 @@ pnpm build && pnpm start      # http://127.0.0.1:4177
 
 | Group | Instrument | How it works |
 |---|---|---|
-| This network | LAN sweep | One echo per address (up to a /22), then the system ARP table for hardware addresses, the bundled IEEE registry for makers, reverse DNS for names |
+| This network | LAN sweep | One echo per address (up to a /22), then the system ARP table for hardware addresses, the bundled IEEE registry for makers, reverse DNS for names. Each device is also asked for its NetBIOS and SNMP name |
 | | Service discovery | mDNS (Bonjour) browse and a UPnP SSDP search |
+| | Bluetooth | Live scan through `bluetoothctl` on Linux. Paired devices on macOS and Windows. A Web Bluetooth inspector reads a chosen device's services in Chrome and Edge |
 | | Wake on LAN | Magic packet to the subnet broadcast address, UDP port 9 |
 | Reach | Ping | System `ping`, parsed line by line. Falls back to timing TCP handshakes when there is no ping binary |
-| | Traceroute | System `traceroute` or `tracert`. Falls back to ping with a rising hop limit |
+| | Traceroute | System `traceroute` or `tracert`. Falls back to ping with a rising hop limit. Optional map: public hops are located through ipwho.is and drawn on a bundled coastline |
+| | Speed test | Four download and three upload streams against speed.cloudflare.com |
 | | Port scan | TCP connect scan, 256 at a time: open, closed or filtered, with the service banner when the server speaks first |
 | Names | DNS lookup | Ten record types, against any server. PTR for IP addresses |
 | | Resolver race | Median of three lookups against your resolver and four public ones |
@@ -52,17 +54,25 @@ pnpm build && pnpm start      # http://127.0.0.1:4177
 | | Site spider | Same-site crawl up to 100 pages. Obeys robots.txt |
 | | Mail check | MX, SPF, DMARC, SMTP greeting and STARTTLS |
 | | Socket terminal | Raw TCP or TLS session you type into |
+| Sign in | SSH terminal | Shell over `ssh2` in an xterm.js terminal. Password or private key. Host keys remembered in `~/.leadline/known_hosts.json`, and a changed key is refused |
+| | SFTP files | Browse, view, upload, download, rename, delete, make folders |
 | Reckon | Subnet calculator | Runs in the browser, no agent needed |
 | | MAC vendor | Lookup in the bundled IEEE registry |
 
 Left out on purpose: default-password checks against FTP, SSH and web logins, and Shodan device search.
-Not built yet: SSH and SFTP clients, Bluetooth scanning, speed test, traceroute on a map.
+Not built: plain FTP and Telnet clients (both send passwords in the clear), and a local file manager.
 
 ## Safety
 
 The agent can scan and connect on your behalf, so it listens on `127.0.0.1` only and refuses any request
 whose `Host` or `Origin` is not this machine. That blocks other websites and DNS rebinding. Hostnames are
 validated before they reach a system command, and commands run without a shell.
+
+SSH passwords and private keys travel from the page to the agent and on to the server. They are held in
+memory for the life of the connection and are never written to disk or to the run log.
+
+Three instruments call outside services, each only when you run it: the speed test (speed.cloudflare.com),
+the route map (ipwho.is, public hop addresses only) and the public address button (api.ipify.org).
 
 Scan and crawl only what you run or have permission to test.
 

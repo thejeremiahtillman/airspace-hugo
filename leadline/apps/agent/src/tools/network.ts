@@ -6,6 +6,7 @@ import mdns from 'multicast-dns';
 import { formatIPv4, hostsInSubnet, isRandomizedMac, magicPacket, maskFromPrefix, normalizeMac, ouiPrefix, parseArp, parseCidr, parseIPv4, subnetInfo } from '@leadline/core';
 import { int, NoBinary, pool, reverse, run, sleep, str, tcpProbe, UserError, type Tool } from '../util';
 import { pingOnce } from './reach';
+import { selfNames } from './extras';
 
 const oui = createRequire(import.meta.url)('oui-data') as Record<string, string>;
 
@@ -126,6 +127,7 @@ export const lanscan: Tool = async (p, ctx) => {
       found.add(ip);
       ctx.row(ip, { ip, rtt, answered: true, ...describe(ip) });
       void reverse(ip).then((name) => name && ctx.row(ip, { name }));
+      void selfNames(ip).then((n) => (n.netbios || n.snmp) && ctx.row(ip, n));
     }
     if (++done % 16 === 0 || done === hosts.length) ctx.progress(done, hosts.length);
   });
@@ -142,7 +144,7 @@ export const lanscan: Tool = async (p, ctx) => {
   }
   if (main && found.has(main.v4[0]!.address)) ctx.row(main.v4[0]!.address, { mac: main.mac, vendor: vendorOf(main.mac) });
   if (!arp.size && found.size > 1) ctx.note('The system gave no ARP table, so hardware addresses and makers are missing.');
-  await sleep(400);
+  await sleep(1000); // late NetBIOS and SNMP answers
   return `${found.size} ${found.size === 1 ? 'device' : 'devices'} on ${net.network}/${net.prefix}`;
 };
 
