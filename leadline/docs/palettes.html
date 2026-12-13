@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadline palette choices</title>
+<meta name="claude:search" content="Five colour palette options for the Leadline network tool, each shown on the same Ping screen in a light and a dark version. Every option lists its colour tokens and the computed WCAG contrast ratios, and has a button to copy its name. A palette comparison sheet or theme picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Sometype+Mono&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one column of options; each option is a name and reason on top, then the same screen twice (day, night), then its numbers. */
+:root {
+  --page: #eef0f2; --panel: #f8f9fa; --ink: #15191e; --soft: #4a5560; --rule: #b3bcc5; --mark: #15191e;
+  --display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --body: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --data: 'Sometype Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --page: #101418; --panel: #182027; --ink: #e3e8ec; --soft: #a3afba; --rule: #3a4651; --mark: #e3e8ec; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --page: #101418; --panel: #182027; --ink: #e3e8ec; --soft: #a3afba; --rule: #3a4651; --mark: #e3e8ec; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 var(--body); }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 96px; display: grid; gap: 64px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font: italic 400 2.75rem/1.05 var(--display); letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font: italic 400 2rem/1.1 var(--display); letter-spacing: -0.01em; }
+.intro { display: grid; gap: 16px; max-width: 62ch; }
+.intro p { color: var(--soft); font-size: 1.1875rem; line-height: 1.4; }
+.option { display: grid; gap: 24px; }
+.head { display: grid; gap: 8px 32px; align-items: end; }
+.head p { color: var(--soft); max-width: 60ch; }
+.pick { font: 600 0.9375rem/1 var(--body); min-height: 44px; padding: 0 20px; background: transparent; color: var(--ink); border: 1px solid var(--soft); cursor: pointer; justify-self: start; }
+.pick:hover { background: var(--panel); }
+.pick:focus-visible, a:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.numbers { display: grid; gap: 24px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.numbers h3 { font: 600 0.9375rem/1.3 var(--body); margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; font: 400 0.8125rem/1.3 var(--data); font-variant-numeric: tabular-nums; }
+td { padding: 5px 12px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td:last-child { text-align: right; padding-right: 0; }
+.chip { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 8px; border: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+@media (min-width: 760px) { .head { grid-template-columns: 1fr auto; } .pick { justify-self: end; } }
+
+/* The sample screen. It reads only the palette's own tokens, set inline on .shot. */
+.shot { background: var(--bg); color: var(--text); display: grid; grid-template-columns: 112px minmax(0, 1fr); font: 400 14px/1.45 var(--body); min-width: 0; }
+.shot nav { padding: 16px 0 16px 12px; display: grid; align-content: start; gap: 2px; font-size: 12.5px; }
+.shot nav b { font: italic 400 20px/1.6 var(--display); padding-left: 8px; }
+.shot nav i { color: var(--text-muted); font-size: 11.5px; padding: 8px 8px 0; }
+.shot nav span { padding: 4px 8px; }
+.shot nav .on { background: var(--inverse-bg); color: var(--inverse-text); font-weight: 600; }
+.shot .body { padding: 18px 16px 20px; display: grid; gap: 12px; min-width: 0; }
+.shot .t { font: italic 400 26px/1 var(--display); }
+.shot .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+.shot .f { flex: 1 1 120px; display: grid; gap: 3px; font-size: 12px; font-weight: 600; }
+.shot .f span { background: var(--surface); border: 1px solid var(--line-strong); padding: 7px 9px; font: 400 12.5px/1.2 var(--data); }
+.shot .go { background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 13px; padding: 8px 18px; }
+.shot .v { font: italic 400 17px/1.25 var(--display); }
+.shot svg { width: 100%; height: auto; background: var(--surface); display: block; }
+.shot .led { display: grid; grid-template-columns: auto 1fr auto; font: 400 11.5px/1.2 var(--data); }
+.shot .led > * { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+.shot .led .h { font: 600 11px/1.2 var(--body); color: var(--text-muted); border-color: var(--line-strong); }
+.shot .ok { color: var(--ok); font-weight: 600; font-family: var(--body); }
+.shot .bad { color: var(--danger); font-weight: 600; font-family: var(--body); }
+.shot .cap { font-size: 11px; font-style: italic; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Five palettes for Leadline</h1>
+    <p>Each option is shown on the same Ping screen, by day and by night. All five keep the rules from the brief: a cool ground, flat colour, and one accent saved for the main action. The contrast ratios are computed on this page from the colours you see.</p>
+    <p id="said" role="status" aria-live="polite"></p>
+  </header>
+  <div id="options" style="display:grid;gap:80px"></div>
+</main>
+<script id="data">
+const PALETTES = [
+  { name: 'Chart magenta', why: 'What ships today. Blue-grey chart paper with the magenta that sea charts keep for navigation marks. The most distinctive of the five, and the loudest.',
+    light: { bg:'#e6edf1', surface:'#f4f7f9', text:'#0d2130', 'text-muted':'#3c5263', line:'#a9b8c4', 'line-strong':'#586d80', accent:'#9e1259', 'on-accent':'#ffffff', ok:'#0a5c52', danger:'#a3201a', 'inverse-bg':'#0d2130', 'inverse-text':'#f4f7f9' },
+    dark:  { bg:'#0b1820', surface:'#14252f', text:'#dce6ec', 'text-muted':'#9db0be', line:'#2f4656', 'line-strong':'#70899b', accent:'#f27ab6', 'on-accent':'#0b1820', ok:'#62cbb9', danger:'#ff9a90', 'inverse-bg':'#dce6ec', 'inverse-text':'#0b1820' } },
+  { name: 'Ultramarine', why: 'A neutral cool grey with a strong blue accent. The safest choice. It reads as a serious engineering tool and steps back so the data leads.',
+    light: { bg:'#eceef1', surface:'#f8f9fb', text:'#12161c', 'text-muted':'#48515d', line:'#b4bbc6', 'line-strong':'#606a78', accent:'#1f3bc4', 'on-accent':'#ffffff', ok:'#0b5f45', danger:'#a41e22', 'inverse-bg':'#12161c', 'inverse-text':'#f8f9fb' },
+    dark:  { bg:'#0e1116', surface:'#181d25', text:'#e2e6ec', 'text-muted':'#a2abb8', line:'#343c49', 'line-strong':'#788394', accent:'#8ea2ff', 'on-accent':'#0e1116', ok:'#66cfa6', danger:'#ff9b97', 'inverse-bg':'#e2e6ec', 'inverse-text':'#0e1116' } },
+  { name: 'Deep water', why: 'Pale sea-glass paper, near-black green ink and a dark teal accent. Calm and tonal. Everything sits in one family, so nothing shouts.',
+    light: { bg:'#e4eeec', surface:'#f3f8f7', text:'#0c2422', 'text-muted':'#3a5653', line:'#a3bab6', 'line-strong':'#55716d', accent:'#00646b', 'on-accent':'#ffffff', ok:'#1c5c2e', danger:'#a3221f', 'inverse-bg':'#0c2422', 'inverse-text':'#f3f8f7' },
+    dark:  { bg:'#091a19', surface:'#122826', text:'#d9e9e6', 'text-muted':'#98b4af', line:'#2a4744', 'line-strong':'#6b8b86', accent:'#5fd3d6', 'on-accent':'#091a19', ok:'#86d48f', danger:'#ff9c93', 'inverse-bg':'#d9e9e6', 'inverse-text':'#091a19' } },
+  { name: 'Signal violet', why: 'Lilac-grey paper with indigo ink and a violet accent. The most modern of the set. It keeps the personality of the magenta with less heat.',
+    light: { bg:'#eaeaf2', surface:'#f6f6fb', text:'#17152e', 'text-muted':'#4a4866', line:'#b4b3cb', 'line-strong':'#63617f', accent:'#5a27c9', 'on-accent':'#ffffff', ok:'#0b5c4c', danger:'#a31d3a', 'inverse-bg':'#17152e', 'inverse-text':'#f6f6fb' },
+    dark:  { bg:'#100f1e', surface:'#1b1a2e', text:'#e3e2f1', 'text-muted':'#a7a5c2', line:'#37355a', 'line-strong':'#7d7b9e', accent:'#b79bff', 'on-accent':'#100f1e', ok:'#69cdb4', danger:'#ff9bb0', 'inverse-bg':'#e3e2f1', 'inverse-text':'#100f1e' } },
+  { name: 'Oxblood', why: 'Steel-blue paper and a dark wine accent. Formal, like a bound logbook. The accent is close to the error colour, so errors lean on the cross mark and bold text more than on hue.',
+    light: { bg:'#e7ebf0', surface:'#f5f7fa', text:'#111c2b', 'text-muted':'#40506a', line:'#acb6c6', 'line-strong':'#5a6a84', accent:'#7c1230', 'on-accent':'#ffffff', ok:'#0c5a55', danger:'#b3261e', 'inverse-bg':'#111c2b', 'inverse-text':'#f5f7fa' },
+    dark:  { bg:'#0c131d', surface:'#16202e', text:'#dde4ee', 'text-muted':'#9daac0', line:'#2f3e55', 'line-strong':'#7384a0', accent:'#f08aa2', 'on-accent':'#0c131d', ok:'#63cabd', danger:'#ffa08c', 'inverse-bg':'#dde4ee', 'inverse-text':'#0c131d' } },
+];
+const PAIRS = [['text','bg',4.5],['text','surface',4.5],['text-muted','bg',4.5],['on-accent','accent',4.5],['accent','surface',3],['ok','bg',4.5],['danger','bg',4.5],['line-strong','surface',3]];
+function lum(hex){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+</script>
+<script>
+const RTT = [12.4, 11.8, 13.1, 12.0, null, 12.6, 31.9, 12.2];
+function chart() {
+  const W = 320, H = 96, top = 12, floor = 70, max = 32;
+  const x = i => 14 + i * (W - 28) / (RTT.length - 1), y = v => top + v / max * (floor - top);
+  let bed = '', pen = false, marks = '';
+  RTT.forEach((v, i) => {
+    if (v === null) { pen = false; marks += `<line x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${floor}" stroke="var(--danger)" stroke-dasharray="3 3"/><path d="M${x(i)-3} ${floor-3}l6 6m0 -6l-6 6" stroke="var(--danger)" stroke-width="1.5"/>`; return; }
+    bed += `${pen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true;
+    const deep = v === 31.9;
+    marks += `<line x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${y(v)}" stroke="var(--line-strong)"/><rect x="${x(i)-2.5}" y="${y(v)-2.5}" width="5" height="5" fill="var(--${deep ? 'accent' : 'text'})"/>` +
+      `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-family="var(--data)" font-size="9" fill="var(--${deep ? 'accent' : 'text'})">${Math.floor(v)}<tspan dy="2" font-size="7">${Math.round(v*10)%10}</tspan></text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sample chart of eight ping times, one lost"><line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--text)" stroke-width="1.5"/>${marks}<path d="${bed}" fill="none" stroke="var(--text)" stroke-width="1.5"/></svg>`;
+}
+function shot(t, label) {
+  const vars = Object.entries(t).map(([k, v]) => `--${k}:${v}`).join(';');
+  return `<div class="shot" style="${vars}" aria-label="${label} version">
+    <nav aria-hidden="true"><b>Leadline</b><span>Overview</span><i>Reach</i><span class="on">Ping</span><span>Traceroute</span><span>Port scan</span><i>Names</i><span>DNS lookup</span><span>Whois</span></nav>
+    <div class="body"><div class="t">Ping</div>
+      <div class="row"><div class="f">Host<span>example.com</span></div><div class="go">Ping</div></div>
+      <div class="v">7 of 8 answered, 15.1 ms average, 13% lost.</div>
+      ${chart()}<div class="cap">${label}. Round trip in milliseconds. Deeper is slower.</div>
+      <div class="led"><div class="h">Echo</div><div class="h">Answered by</div><div class="h">State</div>
+        <div>4</div><div>93.184.215.14</div><div class="ok">■ replied</div><div>5</div><div></div><div class="bad">× no reply</div></div>
+    </div></div>`;
+}
+function table(t) {
+  return '<div class="scroll"><table><tbody>' + PAIRS.map(([f, b, need]) => { const r = ratio(t[f], t[b]); return `<tr><td><span class="chip" style="background:${t[f]}"></span>${f} on ${b}</td><td>${t[f]}</td><td>${r.toFixed(2)}:1 ${r >= need ? 'pass' : 'FAIL'}</td></tr>`; }).join('') + '</tbody></table></div>';
+}
+document.getElementById('options').innerHTML = PALETTES.map((p, i) => `<section class="option" aria-labelledby="p${i}">
+  <div class="head"><div><h2 id="p${i}">${p.name}</h2><p>${p.why}</p></div><button class="pick" type="button" data-name="${p.name}">Copy this name</button></div>
+  <div class="pair">${shot(p.light, 'Day')}${shot(p.dark, 'Night')}</div>
+  <div class="numbers"><div><h3>Day contrast</h3>${table(p.light)}</div><div><h3>Night contrast</h3>${table(p.dark)}</div></div>
+</section>`).join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const said = document.getElementById('said');
+  navigator.clipboard.writeText(b.dataset.name).then(() => { said.textContent = `Copied “${b.dataset.name}”. Paste it into the chat to choose it.`; }, () => { said.textContent = `Your pick is “${b.dataset.name}”. Type that name into the chat.`; });
+});
+</script>
+</body>
+</html>
