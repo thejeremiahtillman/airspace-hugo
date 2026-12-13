@@ -1,46 +1,151 @@
 ################################ pricing ################################
 pricing:
   enable : true
+  eyebrow : "Tarifs"
+  title : "Trois formules. Toutes les fonctions dans chacune."
+  subtitle : "Seuls les postes et les projets changent. Essai gratuit de 14 jours, sans carte bancaire."
+
+  # bascule mensuel / annuel. Mettre enable sur false pour n'afficher que "price".
+  billing:
+    enable : true
+    default : "yearly" # monthly ou yearly
+    monthly_label : "Mensuel"
+    yearly_label : "Annuel"
+    yearly_note : "2 mois offerts"
+
   pricing_table:
     # pricing table loop
-    - name : "Basic"
-      price: "$99"
-      content : "Perfect for single freelancers who work by themselves"
+    - name : "Starter"
+      content : "Pour les indépendants qui gèrent quelques projets clients."
+      price : "24 $"
+      period : "/mois"
+      note : "12 $ par poste"
+      price_yearly : "20 $"
+      period_yearly : "/mois, facturé à l'année"
+      note_yearly : "10 $ par poste. **48 $ économisés par an.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Essayer gratuitement"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**2 postes**"
+        - "**3 projets actifs**"
+        - Toutes les fonctions incluses
+        - 10 Go de stockage
+        - Support par e-mail, 1 jour ouvré
+
     # pricing table loop
-    - name : "Premium"
-      price: "$199"
-      content : "Suitable for small businesses with up to 5 employees"
+    - name : "Team"
+      featured : true
+      badge : "Le plus choisi"
+      content : "Pour les studios et petites équipes qui livrent chaque semaine."
+      price : "60 $"
+      period : "/mois"
+      note : "6 $ par poste"
+      price_yearly : "50 $"
+      period_yearly : "/mois, facturé à l'année"
+      note_yearly : "5 $ par poste. **120 $ économisés par an.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Essayer gratuitement"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**10 postes**"
+        - "**Projets illimités**"
+        - Toutes les fonctions incluses
+        - 100 Go de stockage
+        - Support prioritaire, 4 heures
+
     # pricing table loop
-    - name : "Advance"
-      price: "$299"
-      content : "Suitable for large businesses with unlimited employees"
+    - name : "Business"
+      content : "Pour les agences qui veulent plus de postes, le SSO et une seule facture."
+      price : "144 $"
+      period : "/mois"
+      note : "4,80 $ par poste"
+      price_yearly : "120 $"
+      period_yearly : "/mois, facturé à l'année"
+      note_yearly : "4 $ par poste. **288 $ économisés par an.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Essayer gratuitement"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**30 postes**"
+        - "**Projets illimités**"
+        - Toutes les fonctions incluses
+        - 1 To de stockage
+        - Interlocuteur dédié, 1 heure
+
+  # ligne de réassurance sous les formules
+  trust:
+    - title : "Remboursé pendant 30 jours"
+      content : "Intégralement, sans justification"
+    - title : "Résiliation en deux clics"
+      content : "Sans appel, sans relance"
+    - title : "Paiement sécurisé"
+      content : "Aucune carte stockée chez nous"
+
+############################## compare plans ################################
+compare:
+  enable : true
+  eyebrow : "Côte à côte"
+  title : "Comparer les formules"
+  subtitle : "Seules les lignes qui diffèrent décident de votre formule. Le reste est identique partout."
+  feature_label : "Fonction"
+  included_label : "Inclus"
+  excluded_label : "Non inclus"
+  # les valeurs suivent l'ordre de pricing_table. true, false ou un texte.
+  rows:
+    - group : "Ce qui change"
+    - feature : "Postes"
+      values : ["2", "10", "30"]
+    - feature : "Projets actifs"
+      values : ["3", "Illimités", "Illimités"]
+    - feature : "Stockage"
+      values : ["10 Go", "100 Go", "1 To"]
+    - feature : "Délai de réponse du support"
+      values : ["1 jour ouvré", "4 heures", "1 heure"]
+    - feature : "Authentification unique (SSO)"
+      values : [false, false, true]
+    - feature : "Paiement sur facture"
+      values : [false, false, true]
+    - group : "Ce qui ne change pas"
+    - feature : "Portail client et validations"
+      values : [true, true, true]
+    - feature : "Suivi du temps et rapports"
+      values : [true, true, true]
+    - feature : "Invités et clients illimités"
+      values : [true, true, true]
+    - feature : "Export des données à tout moment"
+      values : [true, true, true]
+
+############################## guarantee ################################
+guarantee:
+  enable : true
+  title : "Pas convaincu ? Vous êtes remboursé."
+  content : "Écrivez-nous dans les 30 jours suivant un paiement et nous le remboursons en totalité. Aucune raison à donner."
+  button:
+    enable : true
+    label : "Lire la politique de remboursement"
+    link : "#"
+
+################################# faq ####################################
+faq:
+  enable : true
+  eyebrow : "Questions"
+  title : "Questions de facturation"
+  subtitle : "Autre chose ? [Contactez-nous](../contact/)."
+  items:
+    - question : "Que se passe-t-il à la fin de l'essai ?"
+      answer : "Rien n'est débité. L'essai ne demande pas de carte, donc votre espace passe en lecture seule le 15e jour, jusqu'au choix d'une formule. Vos données sont conservées 90 jours."
+    - question : "Puis-je changer de formule plus tard ?"
+      answer : "Oui, à tout moment. Le passage à une formule supérieure est immédiat et vous payez la différence pour les jours restants. Le passage à une formule inférieure s'applique au renouvellement."
+    - question : "Comment fonctionne la facturation annuelle ?"
+      answer : "Vous payez 10 mois et en obtenez 12. Starter coûte 240 $, Team 600 $ et Business 1 440 $ par an, en un seul paiement."
+    - question : "Qu'est-ce qu'un poste ?"
+      answer : "Un poste correspond à un membre de votre équipe qui peut modifier. Les clients et invités qui consultent, commentent et valident sont gratuits et illimités dans chaque formule."
+    - question : "Puis-je être remboursé ?"
+      answer : "Oui, dans les 30 jours suivant tout paiement, mensuel ou annuel. Écrivez-nous et nous remboursons la totalité."
+    - question : "Proposez-vous des réductions ?"
+      answer : "Les associations, étudiants et enseignants bénéficient de 50 % de réduction sur toutes les formules. Écrivez-nous depuis l'adresse de votre organisation."
+
 ############################# call to action #################################
 cta:
   enable : true

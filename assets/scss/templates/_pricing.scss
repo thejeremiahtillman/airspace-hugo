@@ -1,51 +1,553 @@
 /*=================================================================
-  Pricing section
+  Pricing page
 ==================================================================*/
 
-.pricing-table {
-  .pricing-item {
-    padding: 40px 20px;
-    background: $light;
-    box-shadow: 0 8px 15px 0 rgba(5, 57, 106, .06);
+$pricing-ink: #22202b;
+$pricing-muted: #6a6775;
+$pricing-line: #e4e2ea;
+$pricing-tint: rgba($primary-color, .07);
+$pricing-radius: 14px;
 
-    a.btn-main {
-      text-transform: uppercase;
-      margin-top: 20px;
+.pricing-page {
+  color: $pricing-ink;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $pricing-ink;
+  }
+
+  p {
+    color: $pricing-muted;
+  }
+
+  .btn-main {
+    border-radius: 8px;
+  }
+
+  a:focus,
+  summary:focus {
+    outline: 2px solid $primary-color;
+    outline-offset: 3px;
+  }
+}
+
+.pricing-head {
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.pricing-eyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $primary-color !important;
+}
+
+.pricing-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+
+  a {
+    color: $primary-color;
+    text-decoration: underline;
+  }
+}
+
+.pricing-check {
+  flex: none;
+  vertical-align: -3px;
+  color: $success;
+}
+
+/* billing switch -------------------------------------------------*/
+
+.billing-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.billing-toggle {
+  display: table;
+  margin: 0 auto 44px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid $pricing-line;
+  border-radius: 999px;
+
+  label {
+    display: inline-block;
+    margin: 0;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $pricing-muted;
+    border-radius: 999px;
+    cursor: pointer;
+    @include transition(all, .15s);
+  }
+}
+
+.billing-save {
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: darken($success, 12%);
+  background: rgba($success, .12);
+  border-radius: 999px;
+}
+
+#billing-monthly:checked ~ .billing-toggle label[for="billing-monthly"],
+#billing-yearly:checked ~ .billing-toggle label[for="billing-yearly"] {
+  color: #fff;
+  background: $primary-color;
+
+  .billing-save {
+    color: #fff;
+    background: rgba(#fff, .22);
+  }
+}
+
+#billing-monthly:focus ~ .billing-toggle label[for="billing-monthly"],
+#billing-yearly:focus ~ .billing-toggle label[for="billing-yearly"] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px $primary-color;
+}
+
+// with no switch on the page, the monthly price is the only price
+.bill-yearly {
+  display: none !important;
+}
+
+#billing-yearly:checked ~ .plans {
+  .bill-monthly {
+    display: none !important;
+  }
+
+  .plan-price.bill-yearly,
+  .plan-btn.bill-yearly {
+    display: block !important;
+  }
+}
+
+/* plan cards -----------------------------------------------------*/
+
+.plans {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 0 -12px;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 280px;
+  max-width: 380px;
+  margin: 0 12px 24px;
+  padding: 34px 30px 30px;
+  background: #fff;
+  border: 1px solid $pricing-line;
+  border-radius: $pricing-radius;
+}
+
+.plan-featured {
+  border: 2px solid $primary-color;
+  padding: 33px 29px 29px;
+  box-shadow: 0 18px 40px -18px rgba($primary-color, .55);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -13px;
+  left: 28px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: $primary-color;
+  border-radius: 999px;
+}
+
+.plan-name {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: $pricing-ink;
+}
+
+.plan-desc {
+  min-height: 44px;
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.plan-price {
+  margin-bottom: 22px;
+
+  .value {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: $pricing-ink;
+  }
+
+  .period {
+    margin-left: 4px;
+    font-size: 15px;
+    color: $pricing-muted;
+  }
+}
+
+.plan-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: $pricing-muted;
+
+  strong {
+    color: darken($success, 12%);
+  }
+}
+
+.plan-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.plan:not(.plan-featured) .plan-btn {
+  color: $primary-color;
+  background: transparent;
+  border: 1px solid $primary-color;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: $primary-color;
+  }
+}
+
+.plan-btn-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.plan-features {
+  margin: 26px 0 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid $pricing-line;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #45424f;
+  }
+
+  .pricing-check {
+    margin: 2px 10px 0 0;
+  }
+
+  strong {
+    color: $pricing-ink;
+  }
+}
+
+/* trust row ------------------------------------------------------*/
+
+.pricing-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 8px 22px;
+    font-size: 14px;
+    text-align: center;
+    color: $pricing-muted;
+  }
+
+  strong {
+    display: block;
+    font-size: 15px;
+    color: $pricing-ink;
+  }
+}
+
+/* compare table --------------------------------------------------*/
+
+.compare-scroll {
+  // keeps the absolutely positioned .sr-only labels inside the scroll area
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid $pricing-line;
+  border-radius: $pricing-radius;
+
+  &:focus {
+    outline: 2px solid $primary-color;
+    outline-offset: 3px;
+  }
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+
+  th,
+  td {
+    padding: 15px 18px;
+    text-align: center;
+    border-bottom: 1px solid $pricing-line;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  thead th {
+    font-size: 16px;
+    font-weight: 700;
+    color: $pricing-ink;
+    background: #fff;
+  }
+
+  th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 38%;
+    font-weight: 400;
+    text-align: left;
+    color: #45424f;
+    background: #fff;
+  }
+
+  thead th:first-child {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $pricing-muted;
+  }
+
+  td {
+    font-weight: 500;
+    color: $pricing-ink;
+  }
+
+  .is-featured {
+    background: $pricing-tint;
+  }
+
+  thead .is-featured {
+    color: $primary-color;
+    box-shadow: inset 0 3px 0 $primary-color;
+  }
+
+  tbody tr:hover td,
+  tbody tr:hover th {
+    background-color: #f7f6fa;
+  }
+
+  tbody tr:hover .is-featured {
+    background-color: rgba($primary-color, .12);
+  }
+}
+
+.compare-table .compare-group th {
+  position: static;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $pricing-muted;
+  background: #f9f9f9 !important;
+}
+
+.compare-no {
+  color: #a9a6b3;
+}
+
+/* guarantee ------------------------------------------------------*/
+
+.guarantee-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 38px 42px;
+  background: $pricing-tint;
+  border-radius: $pricing-radius;
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .guarantee-text {
+    flex: 1 1 380px;
+    max-width: 640px;
+    margin: 8px 24px 8px 0;
+  }
+
+  .btn {
+    margin: 8px 0;
+  }
+}
+
+/* billing questions ----------------------------------------------*/
+
+.faq-layout {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.faq-intro {
+  flex: 1 1 260px;
+  padding: 0 15px;
+  margin-bottom: 30px;
+}
+
+.faq-list {
+  flex: 2 1 480px;
+  min-width: 0;
+  padding: 0 15px;
+}
+
+.faq-item {
+  border-bottom: 1px solid $pricing-line;
+
+  &:first-child {
+    border-top: 1px solid $pricing-line;
+  }
+
+  summary {
+    position: relative;
+    display: block;
+    padding: 20px 44px 20px 0;
+    font-size: 17px;
+    font-weight: 500;
+    color: $pricing-ink;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    li {
-      font-weight: 400;
-      padding: 6px 0;
-      color: #666;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 14px;
+      height: 2px;
+      margin-top: -1px;
+      background: $primary-color;
+      @include transition(transform, .2s);
+    }
 
-      i {
-        margin-right: 6px;
-        color: $primary-color;
-      }
+    &::after {
+      transform: rotate(90deg);
     }
   }
 
-  .price-title {
-    padding: 30px 0 20px;
+  &[open] summary::after {
+    transform: rotate(0deg);
+  }
+}
 
-    >h3 {
-      font-weight: 700;
-      margin: 0 0 5px;
-      font-size: 15px;
-      text-transform: uppercase;
-    }
+.faq-answer {
+  padding: 0 44px 22px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: $pricing-muted;
 
-    >p {
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 18px;
-      margin-top: 5px;
-    }
+  a {
+    color: $primary-color;
+    text-decoration: underline;
+  }
+}
 
-    .value {
-      color: $primary-color;
-      font-size: 50px;
-      padding: 10px 0;
-    }
+/* small screens --------------------------------------------------*/
+
+@include tablet {
+  .pricing-page h2 {
+    font-size: 27px;
+  }
+
+  .pricing-plans.section,
+  .pricing-compare.section,
+  .pricing-faq.section {
+    padding: 60px 0;
+  }
+
+  // the recommended plan comes first when the cards stack
+  .plan-featured {
+    order: -1;
+  }
+
+  .plan {
+    flex-basis: 100%;
+    max-width: 460px;
+  }
+
+  .plan-desc {
+    min-height: 0;
+  }
+
+  .guarantee-box {
+    padding: 28px 24px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 13px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billing-toggle label,
+  .faq-item summary::before,
+  .faq-item summary::after {
+    transition: none;
   }
 }

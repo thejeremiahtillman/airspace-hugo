@@ -1,46 +1,151 @@
 ################################ pricing ################################
 pricing:
   enable : true
+  eyebrow : "Pricing"
+  title : "Three plans. Every feature in all of them."
+  subtitle : "Plans differ only in seats and projects. Try any of them free for 14 days, no card needed."
+
+  # monthly / yearly switch. Set enable to false to show "price" only.
+  billing:
+    enable : true
+    default : "yearly" # monthly or yearly
+    monthly_label : "Monthly"
+    yearly_label : "Yearly"
+    yearly_note : "2 months free"
+
   pricing_table:
     # pricing table loop
-    - name : "Basic"
-      price: "$99"
-      content : "Perfect for single freelancers who work by themselves"
+    - name : "Starter"
+      content : "For freelancers running a couple of client projects."
+      price : "$24"
+      period : "/month"
+      note : "$12 a seat"
+      price_yearly : "$20"
+      period_yearly : "/month, billed yearly"
+      note_yearly : "$10 a seat. **Save $48 a year.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Start free trial"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**2 seats**"
+        - "**3 active projects**"
+        - Every feature included
+        - 10 GB file storage
+        - Email support, 1 business day
+
     # pricing table loop
-    - name : "Premium"
-      price: "$199"
-      content : "Suitable for small businesses with up to 5 employees"
+    - name : "Team"
+      featured : true
+      badge : "Most popular"
+      content : "For studios and small teams shipping client work every week."
+      price : "$60"
+      period : "/month"
+      note : "$6 a seat"
+      price_yearly : "$50"
+      period_yearly : "/month, billed yearly"
+      note_yearly : "$5 a seat. **Save $120 a year.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Start free trial"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**10 seats**"
+        - "**Unlimited projects**"
+        - Every feature included
+        - 100 GB file storage
+        - Priority support, 4 hours
+
     # pricing table loop
-    - name : "Advance"
-      price: "$299"
-      content : "Suitable for large businesses with unlimited employees"
+    - name : "Business"
+      content : "For agencies that need more seats, SSO and one invoice."
+      price : "$144"
+      period : "/month"
+      note : "$4.80 a seat"
+      price_yearly : "$120"
+      period_yearly : "/month, billed yearly"
+      note_yearly : "$4 a seat. **Save $288 a year.**"
       link : "#"
+      link_yearly : "#"
+      button_label : "Start free trial"
       services:
-        - Unlimited agents
-        - 10 PSD Design
-        - HTML5 Markup
-        - Basic SEO
-        - Email Marketing
-        - 24/7 Tech Support
-        
+        - "**30 seats**"
+        - "**Unlimited projects**"
+        - Every feature included
+        - 1 TB file storage
+        - Dedicated manager, 1 hour
+
+  # trust row under the plans
+  trust:
+    - title : "30-day money back"
+      content : "Full refund, no questions"
+    - title : "Cancel in two clicks"
+      content : "No calls, no retention offers"
+    - title : "Secure checkout"
+      content : "Cards never touch our servers"
+
+############################## compare plans ################################
+compare:
+  enable : true
+  eyebrow : "Side by side"
+  title : "Compare plans"
+  subtitle : "Only the rows that differ decide your plan. The rest is the same everywhere."
+  feature_label : "Feature"
+  included_label : "Included"
+  excluded_label : "Not included"
+  # values follow the order of pricing_table. Use true, false or any text.
+  rows:
+    - group : "What changes"
+    - feature : "Seats"
+      values : ["2", "10", "30"]
+    - feature : "Active projects"
+      values : ["3", "Unlimited", "Unlimited"]
+    - feature : "File storage"
+      values : ["10 GB", "100 GB", "1 TB"]
+    - feature : "Support response"
+      values : ["1 business day", "4 hours", "1 hour"]
+    - feature : "Single sign-on"
+      values : [false, false, true]
+    - feature : "Invoice billing"
+      values : [false, false, true]
+    - group : "What stays the same"
+    - feature : "Client portal and approvals"
+      values : [true, true, true]
+    - feature : "Time tracking and reports"
+      values : [true, true, true]
+    - feature : "Unlimited guests and clients"
+      values : [true, true, true]
+    - feature : "Data export, any time"
+      values : [true, true, true]
+
+############################## guarantee ################################
+guarantee:
+  enable : true
+  title : "Not for you? Get your money back."
+  content : "Email us within 30 days of any payment and we refund it in full. You don't need to give a reason."
+  button:
+    enable : true
+    label : "Read the refund policy"
+    link : "#"
+
+################################# faq ####################################
+faq:
+  enable : true
+  eyebrow : "Questions"
+  title : "Billing questions"
+  subtitle : "Something else? [Get in touch](../contact/)."
+  items:
+    - question : "What happens when the trial ends?"
+      answer : "Nothing is charged. The trial needs no card, so your workspace goes read-only on day 15 until you pick a plan. Your data stays put for 90 days."
+    - question : "Can I switch plans later?"
+      answer : "Yes, at any time. Upgrades apply right away and you pay the difference for the days left in your billing period. Downgrades apply at the next renewal."
+    - question : "How does yearly billing work?"
+      answer : "You pay for 10 months and get 12. Starter is $240, Team is $600 and Business is $1,440 a year, charged once."
+    - question : "What counts as a seat?"
+      answer : "A seat is one member of your team who can edit. Clients and guests who view, comment and approve are free and unlimited on every plan."
+    - question : "Can I get a refund?"
+      answer : "Yes, within 30 days of any payment, monthly or yearly. Email us and we refund the full amount."
+    - question : "Do you offer discounts?"
+      answer : "Nonprofits, students and educators get 50% off any plan. Email us from your organisation address."
+
 ############################# call to action #################################
 cta:
   enable : true

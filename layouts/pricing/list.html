@@ -3,31 +3,176 @@
 {{ partial "page-title.html" . }}
 
 {{ $data := index site.Data site.Language.Lang }}
+{{ $plans := $data.pricing.pricing.pricing_table }}
 
 {{ if $data.pricing.pricing.enable }}
 {{ with $data.pricing.pricing }}
-<section class="pricing-table section bg-gray">
+{{ $billing := and .billing .billing.enable }}
+{{ $yearlyDefault := and $billing (ne .billing.default "monthly") }}
+<section class="pricing-page pricing-plans section bg-gray">
   <div class="container">
-    <div class="row">
-      <!-- single pricing table -->
+
+    {{ if or .title .subtitle }}
+    <div class="pricing-head text-center">
+      {{ with .eyebrow }}<p class="pricing-eyebrow">{{ . }}</p>{{ end }}
+      {{ with .title }}<h2>{{ . | markdownify }}</h2>{{ end }}
+      {{ with .subtitle }}<p class="pricing-lead">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    {{ end }}
+
+    {{ if $billing }}
+    <!-- billing switch: plain radios, no JavaScript needed -->
+    <input class="billing-input" type="radio" name="billing" id="billing-monthly" {{ if not $yearlyDefault }}checked{{ end }}>
+    <input class="billing-input" type="radio" name="billing" id="billing-yearly" {{ if $yearlyDefault }}checked{{ end }}>
+    <div class="billing-toggle">
+      <label for="billing-monthly">{{ .billing.monthly_label | default "Monthly" }}</label>
+      <label for="billing-yearly">{{ .billing.yearly_label | default "Yearly" }}{{ with .billing.yearly_note }} <span class="billing-save">{{ . }}</span>{{ end }}</label>
+    </div>
+    {{ end }}
+
+    <div class="plans plans-{{ len .pricing_table }}">
       {{ range .pricing_table }}
-      <div class="col-md-4 col-sm-6 col-xs-12">
-        <div class="pricing-item text-center">
-          <div class="price-title">
-            <h3>{{ .name }}</h3>
-            <strong class="value">{{ .price }}</strong>
-            <p>{{ .content | markdownify }}</p>
-          </div>
-          <ul>
-            {{ range .services }}
-            <li>{{ . | markdownify }}</li>
-            {{ end }}
-          </ul>
-          <a class="btn btn-small" href="{{ .link | safeURL }}">{{ i18n "buy_now" }}</a>
+      {{ $label := .button_label | default (i18n "buy_now") }}
+      <div class="plan{{ if .featured }} plan-featured{{ end }}">
+        {{ if .featured }}{{ with .badge }}<span class="plan-badge">{{ . }}</span>{{ end }}{{ end }}
+        <h3 class="plan-name">{{ .name }}</h3>
+        {{ with .content }}<p class="plan-desc">{{ . | markdownify }}</p>{{ end }}
+
+        <div class="plan-price bill-monthly">
+          <strong class="value">{{ .price }}</strong>{{ with .period }}<span class="period">{{ . }}</span>{{ end }}
+          {{ with .note }}<span class="plan-note">{{ . | markdownify }}</span>{{ end }}
         </div>
+        {{ if $billing }}
+        <div class="plan-price bill-yearly">
+          <strong class="value">{{ .price_yearly | default .price }}</strong>{{ with (.period_yearly | default .period) }}<span class="period">{{ . }}</span>{{ end }}
+          {{ with (.note_yearly | default .note) }}<span class="plan-note">{{ . | markdownify }}</span>{{ end }}
+        </div>
+        {{ end }}
+
+        <a class="btn btn-main plan-btn bill-monthly" href="{{ .link | safeURL }}">{{ $label }}</a>
+        {{ if $billing }}
+        <a class="btn btn-main plan-btn bill-yearly" href="{{ .link_yearly | default .link | safeURL }}">{{ $label }}</a>
+        {{ end }}
+        {{ with .button_note }}<p class="plan-btn-note">{{ . | markdownify }}</p>{{ end }}
+
+        <ul class="plan-features">
+          {{ range .services }}
+          <li>{{ partial "pricing-check.html" }}<span>{{ . | markdownify }}</span></li>
+          {{ end }}
+        </ul>
       </div>
       {{ end }}
-      <!-- end single pricing table -->
+    </div>
+
+    {{ with .trust }}
+    <ul class="pricing-trust">
+      {{ range . }}
+      <li>
+        <strong>{{ .title }}</strong>
+        {{ with .content }}<span>{{ . | markdownify }}</span>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+<!-- compare plans -->
+{{ with $data.pricing.compare }}
+{{ if .enable }}
+{{ $included := .included_label | default "Included" }}
+{{ $excluded := .excluded_label | default "Not included" }}
+<section class="pricing-page pricing-compare section">
+  <div class="container">
+    <div class="pricing-head text-center">
+      {{ with .eyebrow }}<p class="pricing-eyebrow">{{ . }}</p>{{ end }}
+      {{ with .title }}<h2>{{ . | markdownify }}</h2>{{ end }}
+      {{ with .subtitle }}<p class="pricing-lead">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    <div class="compare-scroll" tabindex="0" role="region" aria-label="{{ .title | plainify }}">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ .feature_label | default "Feature" }}</th>
+            {{ range $plans }}
+            <th scope="col"{{ if .featured }} class="is-featured"{{ end }}>{{ .name }}</th>
+            {{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{ range .rows }}
+          {{ if .group }}
+          <tr class="compare-group">
+            <th scope="colgroup" colspan="{{ add (len $plans) 1 }}">{{ .group }}</th>
+          </tr>
+          {{ else }}
+          {{ $values := .values }}
+          <tr>
+            <th scope="row">{{ .feature | markdownify }}</th>
+            {{ range $i, $plan := $plans }}
+            {{ $v := printf "%v" (index $values $i) }}
+            <td{{ if $plan.featured }} class="is-featured"{{ end }}>
+              {{- if eq $v "true" -}}
+              {{ partial "pricing-check.html" }}<span class="sr-only">{{ $included }}</span>
+              {{- else if eq $v "false" -}}
+              <span class="compare-no" aria-hidden="true">&ndash;</span><span class="sr-only">{{ $excluded }}</span>
+              {{- else -}}
+              {{ $v | markdownify }}
+              {{- end -}}
+            </td>
+            {{ end }}
+          </tr>
+          {{ end }}
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+<!-- money-back guarantee -->
+{{ with $data.pricing.guarantee }}
+{{ if .enable }}
+<section class="pricing-page pricing-guarantee">
+  <div class="container">
+    <div class="guarantee-box">
+      <div class="guarantee-text">
+        <h2>{{ .title | markdownify }}</h2>
+        <p>{{ .content | markdownify }}</p>
+      </div>
+      {{ with .button }}{{ if .enable }}
+      <a class="btn btn-main" href="{{ .link | safeURL }}">{{ .label }}</a>
+      {{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+<!-- billing questions -->
+{{ with $data.pricing.faq }}
+{{ if .enable }}
+<section class="pricing-page pricing-faq section">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-intro">
+        {{ with .eyebrow }}<p class="pricing-eyebrow">{{ . }}</p>{{ end }}
+        <h2>{{ .title | markdownify }}</h2>
+        {{ with .subtitle }}<p class="pricing-lead">{{ . | markdownify }}</p>{{ end }}
+      </div>
+      <div class="faq-list">
+        {{ range $i, $item := .items }}
+        <details class="faq-item"{{ if eq $i 0 }} open{{ end }}>
+          <summary>{{ .question | markdownify }}</summary>
+          <div class="faq-answer">{{ .answer | markdownify }}</div>
+        </details>
+        {{ end }}
+      </div>
     </div>
   </div>
 </section>
